@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* Custom Consultancy Theme */
+@theme {
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+
+  --font-sans: 'Inter', sans-serif;
+  --font-sketch: 'Architects Daughter', cursive;
+}
+
+/* Base Styles */
+body {
+  @apply bg-slate-50 text-slate-900 font-sans antialiased;
+}
+
+/* Sketchy Border Effect */
+.sketchy-border {
+  border: 2px dashed theme('colors.slate.400');
+  border-radius: 8px;
+  position: relative;
+}
+
+.sketchy-border::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 1px dashed theme('colors.slate.300');
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+/* Napkin-style Card */
+.napkin-card {
+  @apply bg-white rounded-lg shadow-lg p-6;
+  background-image:
+    linear-gradient(90deg, transparent 79px, #f1f5f9 79px, #f1f5f9 81px, transparent 81px),
+    linear-gradient(#e2e8f0 1px, transparent 1px);
+  background-size: 100% 24px;
+}
+
+/* Hand-drawn style header */
+.sketch-title {
+  font-family: 'Architects Daughter', cursive;
+  @apply text-slate-700;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-100 rounded;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-400 rounded;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-500;
+}
+
+/* Mermaid diagram container */
+.mermaid-container {
+  @apply bg-white rounded-lg p-4;
+  min-height: 200px;
+}
+
+.mermaid-container svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Step indicator */
+.step-indicator {
+  @apply flex items-center justify-center w-8 h-8 rounded-full font-semibold text-sm;
+}
+
+.step-indicator.active {
+  @apply bg-primary-600 text-white;
+}
+
+.step-indicator.completed {
+  @apply bg-green-500 text-white;
+}
+
+.step-indicator.pending {
+  @apply bg-slate-200 text-slate-500;
+}
+
+/* Button styles */
+.btn-primary {
+  @apply bg-primary-600 hover:bg-primary-700 text-white font-medium py-2.5 px-5 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg;
+}
+
+.btn-secondary {
+  @apply bg-slate-200 hover:bg-slate-300 text-slate-700 font-medium py-2.5 px-5 rounded-lg transition-all duration-200;
+}
+
+/* Textarea styling */
+.input-textarea {
+  @apply w-full min-h-[150px] p-4 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 resize-y transition-all duration-200;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* Chart container */
+.chart-container {
+  @apply bg-white rounded-lg p-4 border-2 border-dashed border-slate-300;
+}

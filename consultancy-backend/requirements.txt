@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+google-genai
+pydantic
+fpdf2
+python-dotenv
+playwright
